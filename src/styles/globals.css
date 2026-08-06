@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme{
+    /* Superficies — por profundidad, del fondo hacia arriba */
+    /* base es el fondo de la página */
+    /* surface son las tarjetas */
+    /* elevated es lo que está sobre una tarjeta */
+    --color-base: #0a0e14;
+    --color-surface: #121823;
+    --color-elevated: #1a2230;
+    --color-border: #26303f;
+
+    /* Texto */
+    --color-content: #e8edf2;
+    --color-muted: #8a96a5;
+
+    /* Marca */
+    --color-primary: #e2563f;
+    --color-primary-hover: #b8412e;
+    --color-accent: #f5c451;
+
+    /* Estados de disponibilidad */
+    --color-available: #38d39f;
+    --color-low: #f0a830;
+    --color-sold-out: #e2563f;;
+    --color-info: #5884cf;
+
+    /* Dominio */
+    --color-pitch: #1f7a4d;
+
+
+    --font-display: "Anton", sans-serif;
+    --font-sans: "Hanken Grotesk Variable", sans-serif;
+    --font-mono: "JetBrains Mono Variable", monospace;
+}
+
+body {
+    @apply bg-base text-content font-sans;
+}
