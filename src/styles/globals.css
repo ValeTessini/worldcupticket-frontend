@@ -22,12 +22,11 @@
     /* Estados de disponibilidad */
     --color-available: #38d39f;
     --color-low: #f0a830;
-    --color-sold-out: #e2563f;;
+    --color-sold-out: #e2563f;
     --color-info: #5884cf;
 
     /* Dominio */
     --color-pitch: #1f7a4d;
-
 
     --font-display: "Anton", sans-serif;
     --font-sans: "Hanken Grotesk Variable", sans-serif;
