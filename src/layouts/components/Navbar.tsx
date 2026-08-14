@@ -1,10 +1,11 @@
-import { Link } from 'react-router'
+import Logo from '@/shared/components/Logo';
+import AccountMenu from '@/features/auth/components/AccountMenu';
 
 export default function Navbar() {
   return (
-    <nav className="flex gap-4 p-4">
-      <Link to="/">Home</Link>
-      <Link to="/login">Login</Link>
+    <nav className="sticky top-0 z-50 flex items-center justify-between px-6 py-3 bg-background border-b border-border">
+      <Logo />
+      <AccountMenu />
     </nav>
   );
 }

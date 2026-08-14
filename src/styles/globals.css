@@ -1,38 +1,51 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fontsource/anton';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
 
-@theme{
-    /* Superficies — por profundidad, del fondo hacia arriba */
-    /* base es el fondo de la página */
-    /* surface son las tarjetas */
-    /* elevated es lo que está sobre una tarjeta */
-    --color-base: #0a0e14;
-    --color-surface: #121823;
-    --color-elevated: #1a2230;
-    --color-border: #26303f;
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Anton', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-    /* Texto */
-    --color-content: #e8edf2;
-    --color-muted: #8a96a5;
+  --color-background: oklch(0.16 0.03 258);
+  --color-foreground: oklch(0.97 0.005 260);
 
-    /* Marca */
-    --color-primary: #e2563f;
-    --color-primary-hover: #b8412e;
-    --color-accent: #f5c451;
+  --color-card: oklch(0.21 0.035 258);
+  --color-card-foreground: oklch(0.97 0.005 260);
 
-    /* Estados de disponibilidad */
-    --color-available: #38d39f;
-    --color-low: #f0a830;
-    --color-sold-out: #e2563f;
-    --color-info: #5884cf;
+  --color-popover: oklch(0.19 0.035 258);
+  --color-popover-foreground: oklch(0.97 0.005 260);
 
-    /* Dominio */
-    --color-pitch: #1f7a4d;
+  --color-primary: oklch(0.585 0.22 25);
+  --color-primary-foreground: oklch(0.99 0.01 90);
 
-    --font-display: "Anton", sans-serif;
-    --font-sans: "Hanken Grotesk Variable", sans-serif;
-    --font-mono: "JetBrains Mono Variable", monospace;
+  --color-secondary: oklch(0.27 0.04 258);
+  --color-secondary-foreground: oklch(0.97 0.005 260);
+
+  --color-muted: oklch(0.27 0.03 258);
+  --color-muted-foreground: oklch(0.72 0.02 260);
+
+  --color-accent: oklch(0.82 0.15 85);
+  --color-accent-foreground: oklch(0.2 0.04 60);
+
+  --color-destructive: oklch(0.585 0.22 25);
+
+  --color-border: oklch(0.35 0.03 258 / 40%);
+  --color-input: oklch(0.35 0.03 258 / 45%);
+  --color-ring: oklch(0.585 0.22 25);
+
+  --radius-sm: 0.45rem;
+  --radius-md: 0.6rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.05rem;
+  --radius-2xl: 1.35rem;
+}
+
+:root {
+  color-scheme: dark;
 }
 
 body {
-    @apply bg-base text-content font-sans;
+  @apply bg-background text-foreground font-sans;
 }

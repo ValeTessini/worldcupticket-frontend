@@ -1,3 +1,13 @@
+import Hero from './components/Hero';
+import TrustBar from './components/TrustBar';
+import MatchSection from './components/MatchSection';
+
 export default function Home() {
-  return (<h1>Home</h1>);
+  return (
+    <>
+      <Hero />
+      <TrustBar />
+      <MatchSection/>
+    </>
+  );
 }
