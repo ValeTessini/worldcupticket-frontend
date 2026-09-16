@@ -1,6 +1,6 @@
 import Navbar from '@/layouts/components/Navbar';
-import { Outlet } from 'react-router';
 import Footer from './components/Footer';
+import { Outlet } from 'react-router';
 
 export default function MainLayout() {
   return (
