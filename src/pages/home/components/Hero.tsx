@@ -1,4 +1,6 @@
 import heroStadium from '@/assets/hero-stadium.webp';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router';
 
 const stats = [
   { value: '104', label: 'Partidos' },
@@ -31,6 +33,23 @@ export default function Hero() {
           Entradas oficiales para todos los partidos, desde la fase de grupos <br /> hasta la gran
           final. Pago 100% seguro y entrada digital al instante.
         </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#partidos"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Ver partidos
+            <ArrowRight className="size-4" />
+          </a>
+
+          <Link
+            to="/register"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-background/60 px-6 py-3 text-sm font-semibold backdrop-blur transition-colors hover:bg-secondary"
+          >
+            Crear cuenta
+          </Link>
+        </div>
 
         <div className="mt-5 flex gap-12">
           {stats.map(({ value, label }) => (

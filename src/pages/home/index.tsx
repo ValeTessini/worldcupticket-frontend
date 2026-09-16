@@ -7,7 +7,7 @@ export default function Home() {
     <>
       <Hero />
       <TrustBar />
-      <MatchSection/>
+      <MatchSection />
     </>
   );
 }

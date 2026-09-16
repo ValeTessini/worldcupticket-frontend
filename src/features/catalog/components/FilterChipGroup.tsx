@@ -1,13 +1,18 @@
 import FilterChip from './FilterChip';
 
-type FilterChipGroupProps = {
-  options: string[];
-  value: string;
-  onChange: (value: string) => void;
+type FilterChipGroupProps<T extends string> = {
+  options: readonly T[];
+  value: T;
+  onChange: (value: T) => void;
   variant?: 'primary' | 'accent';
 };
 
-export default function FilterChipGroup({ options, value, onChange, variant = 'primary',}: FilterChipGroupProps) {
+export default function FilterChipGroup<T extends string>({
+  options,
+  value,
+  onChange,
+  variant = 'primary',
+}: FilterChipGroupProps<T>) {
   return (
     <div className="flex flex-wrap flex-row gap-2">
       {options.map((option) => (

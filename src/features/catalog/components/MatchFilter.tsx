@@ -1,21 +1,64 @@
-import FilterChipGroup from "./FilterChipGroup";
+import { SlidersHorizontal } from 'lucide-react';
+import FilterChipGroup from './FilterChipGroup';
+import SearchInput from '@/shared/components/SearchInput';
+import { type StageFilter, type Stadium } from '@/features/catalog/types';
+import Listbox from '@/shared/components/Listbox';
 
-import { Search, SlidersHorizontal } from "lucide-react";
+const STAGE_OPTIONS: StageFilter[] = [
+  'Todas',
+  'Fase de grupos',
+  'Octavos',
+  'Cuartos',
+  'Semifinales',
+  'Final',
+];
 
-export default function MatchFilter() {
+type MatchFilterProps = {
+  query: string;
+  setQuery: (query: string) => void;
+  stage: StageFilter;
+  setStage: (stage: StageFilter) => void;
+  stadiums: Stadium[];
+  stadiumId: string;
+  setStadiumId: (stadium: string) => void;
+};
+
+export default function MatchFilter({
+  query,
+  setQuery,
+  stage,
+  setStage,
+  stadiums,
+  stadiumId,
+  setStadiumId,
+}: MatchFilterProps) {
   return (
-    <div className="mt-6 rounded-xl border border-border/60 bg-card p-4">
-      <div className="flex items-center gap-2 text-muted-foreground">
-        <SlidersHorizontal />
-        <p>Filter</p>
+    <div className="mt-6 flex flex-col gap-4 rounded-xl border border-border/60 bg-card p-4">
+      <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+        <SlidersHorizontal className="size-4" />
+        Filtro
       </div>
-      <div className="flex items-center mt-4 gap-4">
-        <div className="flex flex-1 relative items-center gap-2">
-          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"/>
-          <input type="search" placeholder="Buscar por equipo, ciudad o estadio..." className="w-full rounded-lg border border-input bg-background py-2.5 pl-10 pr-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring" />
+
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+        <div className="flex-1">
+          <SearchInput value={query} onChange={setQuery} placeholder="Buscar por equipo..." />
+        </div>
+        <div className="w-full shrink-0 lg:w-64">
+          <Listbox
+            options={stadiums.map((stadium) => ({ value: stadium.id, label: stadium.name }))}
+            value={stadiumId}
+            onChange={setStadiumId}
+            placeholder="Seleccionar estadio"
+          />
+        </div>
       </div>
-        {/*Aca va el FilterChipGroup*/}
-      </div>
+
+      <FilterChipGroup
+        options={STAGE_OPTIONS}
+        value={stage}
+        onChange={setStage}
+        variant="primary"
+      />
     </div>
   );
 }

@@ -1,27 +1,80 @@
-export type Stage = 'Fase de grupos' | 'Octavos' | 'Cuartos' | 'Semifinal' | 'Final';
+/** Las fases reales de un partido. */
+export type Stage = 'Fase de grupos' | 'Octavos' | 'Cuartos' | 'Semifinales' | 'Final';
 
-export type Country = 'Estados Unidos' | 'México' | 'Canadá';
+/** Lo que puede valer el filtro: una fase o el centinela "sin filtrar". */
+export type StageFilter = Stage | 'Todas';
+
+export const STAGE_LABELS: Record<MatchApi['stage'], Stage> = {
+  GROUP_STAGE: 'Fase de grupos',
+  ROUND_OF_16: 'Octavos',
+  QUARTER_FINALS: 'Cuartos',
+  SEMI_FINALS: 'Semifinales',
+  FINAL: 'Final',
+};
+
+export type TeamApi = {
+  id: string;
+  country: string;
+  flag: string;
+  group: string;
+};
 
 export type Team = {
-  /** Código FIFA de 3 letras, ej. 'ARG' */
-  code: string;
+  id: string;
+  country: string;
+  group?: string;
+  /* El campo "flag" de Team guarda el codigo ISO 3166-1 alpha-2 en minuscula */
+  flag: string;
+};
+
+/** Qué mapa visual (SVG) usa el front para este estadio — lo decide el backend. */
+export type StadiumLayoutKey = 'GENERIC' | 'AZTECA';
+
+export type Stadium = {
+  id: string;
   name: string;
-  /** Color de la camiseta, usado como fondo del badge */
-  color: string;
+  city: string;
+  country: string;
+  sectors: StadiumSector[];
+  layout: StadiumLayoutKey;
+};
+
+export type StadiumSector = {
+  id: string;
+  name: string;
+  capacity: number;
+  type: 'GENERAL' | 'VIP';
+};
+
+// La forma REAL que devuelve el back
+export type MatchApi = {
+  id: string;
+  stadium: Stadium;
+  sectorsPrice: SectorPrice[];
+  localTeam: TeamApi;
+  awayTeam: TeamApi;
+  date: string;
+  stage: 'GROUP_STAGE' | 'ROUND_OF_16' | 'QUARTER_FINALS' | 'SEMI_FINALS' | 'FINAL';
 };
 
 export type Match = {
   id: string;
   stage: Stage;
-  /** Solo en fase de grupos, ej. 'Grupo C' */
   group?: string;
-  /** ISO local, ej. '2026-07-19T16:00' */
+  /* ISO local, ej. '2026-07-19T16:00' */
   date: string;
   home: Team;
   away: Team;
-  stadium: string;
-  city: string;
-  country: Country;
-  /** Precio mínimo en dólares */
-  priceFrom: number;
+  stadium: Stadium;
+  sectorsPrice: SectorPrice[];
+};
+
+export type SectorPrice = {
+  sectorId: string;
+  price: number;
+};
+
+export type StockItem = {
+  sectorId: string;
+  availableTickets: number;
 };
