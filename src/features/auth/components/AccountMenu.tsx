@@ -3,8 +3,15 @@ import { Link } from 'react-router';
 import Dropdown from '@/shared/components/Dropdown';
 import { useClickOutside } from '@/shared/hooks/useClickOutside';
 import DropdownItem from '@/shared/components/DropdownItem';
+import { useAuthContext } from '../context/useAuthContext';
+import Avatar from '@/shared/components/Avatar';
 
 import { CircleUserRound, Clock, LogOut, Settings, Tickets, User } from 'lucide-react';
+
+type UserActionsProps = {
+  onNavigate: () => void;
+  onLogout: () => void;
+};
 
 function GuestActions({ onNavigate }: { onNavigate: () => void }) {
   return (
@@ -32,21 +39,28 @@ function GuestActions({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
-function UserActions({ onNavigate }: { onNavigate: () => void }) {
+function UserActions({ onNavigate, onLogout }: UserActionsProps) {
   return (
     <>
       <div className="flex flex-col gap-3">
-        <DropdownItem icon={User} children="Mi perfil" onClick={onNavigate} />
-        <DropdownItem icon={Tickets} children="Mis entradas" onClick={onNavigate} />
-        <DropdownItem icon={Clock} children="Historial" onClick={onNavigate} />
-        <DropdownItem icon={Settings} children="Configuración" onClick={onNavigate} />
+        <DropdownItem icon={User} onClick={onNavigate}>
+          Mi perfil
+        </DropdownItem>
+        <DropdownItem icon={Tickets} onClick={onNavigate}>
+          Mis entradas
+        </DropdownItem>
+        <DropdownItem icon={Clock} onClick={onNavigate}>
+          Historial
+        </DropdownItem>
+        <DropdownItem icon={Settings} onClick={onNavigate}>
+          Configuración
+        </DropdownItem>
       </div>
 
-      <hr className="my-0.1 border-border/50" />
-
-      <div className="flex">
-        <DropdownItem icon={LogOut} children="Cerrar sesión" onClick={onNavigate} />
-      </div>
+      <hr className="my-0.5 border-border/50" />
+      <DropdownItem icon={LogOut} onClick={onLogout}>
+        Cerrar sesión
+      </DropdownItem>
     </>
   );
 }
@@ -55,10 +69,9 @@ export default function AccountMenu() {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
+  const { user, logout, isAuthenticated, loading } = useAuthContext();
 
   useClickOutside(menuRef, close, open);
-
-  const isLoggedIn = false;
 
   return (
     <div className="relative" ref={menuRef}>
@@ -67,12 +80,22 @@ export default function AccountMenu() {
         onClick={() => setOpen(!open)}
         className="w-9 h-9 cursor-pointer hover:text-primary rounded-full flex items-center justify-center"
       >
-        <CircleUserRound size={25} />
+        {loading ? (
+          <div className="size-9 animate-pulse rounded-full bg-secondary" />
+        ) : user ? (
+          <Avatar name={user.name} lastName={user.lastName} />
+        ) : (
+          <CircleUserRound size={25} />
+        )}
       </button>
 
       {open && (
         <Dropdown>
-          {isLoggedIn ? <UserActions onNavigate={close} /> : <GuestActions onNavigate={close} />}
+          {isAuthenticated ? (
+            <UserActions onNavigate={close} onLogout={logout} />
+          ) : (
+            <GuestActions onNavigate={close} />
+          )}
         </Dropdown>
       )}
     </div>
