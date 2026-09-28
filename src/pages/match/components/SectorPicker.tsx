@@ -2,6 +2,8 @@ import { useState } from 'react';
 import InteractiveVenueMap from '@/shared/components/InteractiveVenueMap';
 import { getStadiumLayout } from '@/features/catalog/data/stadiumLayouts';
 import { useMatchSectors } from '@/features/sales/hooks/useMatchSectors';
+import { useCartContext } from '@/features/cart/context/useCartContext';
+import { MAX_QTY_PER_LINE } from '@/features/cart/constants';
 import SectorCard from './SectorCard';
 import OrderSummary from './OrderSummary';
 
@@ -16,18 +18,18 @@ const SECTOR_TYPE_COLOR: Record<'GENERAL' | 'VIP', string> = {
   VIP: 'var(--color-accent)',
 };
 
-const MAX_QTY = 4;
-
 export default function SectorPicker({ match }: SectorPickerProps) {
   const sectors = useMatchSectors(match);
+  const { addItem } = useCartContext();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState(false);
 
   const layout = getStadiumLayout(match.stadium.layout);
 
   const selectedSector = sectors.find((sector) => sector.id === selectedId);
   // El tope real es el menor entre la regla de negocio y lo que queda del sector.
-  const maxQuantity = Math.min(MAX_QTY, selectedSector?.available ?? MAX_QTY);
+  const maxQuantity = Math.min(MAX_QTY_PER_LINE, selectedSector?.available ?? MAX_QTY_PER_LINE);
   const total = quantity * (selectedSector?.price ?? 0);
 
   function colorFor(zoneId: string) {
@@ -41,10 +43,17 @@ export default function SectorPicker({ match }: SectorPickerProps) {
   function selectSector(sectorId: string) {
     setSelectedId(sectorId);
     setQuantity(1);
+    setAdded(false);
   }
 
-  function handleContinue() {
-    // TODO: guard de sesión + navegar al checkout.
+  // Agregar al carrito es público (no requiere sesión): la sesión recién se
+  // exige al confirmar la compra desde /cart. Nos quedamos en la página para
+  // que el usuario pueda seguir agregando otros partidos sin fricción.
+  function handleAddToCart() {
+    if (!selectedId) return;
+
+    addItem(match.id, selectedId, quantity);
+    setAdded(true);
   }
 
   return (
@@ -89,12 +98,16 @@ export default function SectorPicker({ match }: SectorPickerProps) {
 
           <OrderSummary
             quantity={quantity}
-            onQuantityChange={setQuantity}
+            onQuantityChange={(value) => {
+              setQuantity(value);
+              setAdded(false);
+            }}
             maxQuantity={maxQuantity}
-            maxPerOrder={MAX_QTY}
+            maxPerOrder={MAX_QTY_PER_LINE}
             total={total}
             disabled={!selectedId}
-            onContinue={handleContinue}
+            added={added}
+            onAddToCart={handleAddToCart}
           />
         </div>
       </div>

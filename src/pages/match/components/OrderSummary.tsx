@@ -1,4 +1,4 @@
-import { ArrowRight, Minus, Plus } from 'lucide-react';
+import { Check, Minus, Plus, ShoppingCart } from 'lucide-react';
 import Button from '@/shared/components/Button';
 
 type OrderSummaryProps = {
@@ -11,7 +11,9 @@ type OrderSummaryProps = {
   total: number;
   /** true mientras no haya un sector elegido. */
   disabled: boolean;
-  onContinue: () => void;
+  /** true justo después de agregar esta selección al carrito. */
+  added: boolean;
+  onAddToCart: () => void;
 };
 
 const stepper =
@@ -24,7 +26,8 @@ export default function OrderSummary({
   maxPerOrder,
   total,
   disabled,
-  onContinue,
+  added,
+  onAddToCart,
 }: OrderSummaryProps) {
   return (
     <div className="mb-4 rounded-xl border border-border/60 bg-card p-5">
@@ -65,8 +68,8 @@ export default function OrderSummary({
         Máximo {maxPerOrder} entradas por operación.
       </span>
 
-      <Button icon={ArrowRight} disabled={disabled} onClick={onContinue}>
-        Continuar al pago
+      <Button icon={added ? Check : ShoppingCart} disabled={disabled} onClick={onAddToCart}>
+        {added ? 'Agregado al carrito' : 'Agregar al carrito'}
       </Button>
     </div>
   );

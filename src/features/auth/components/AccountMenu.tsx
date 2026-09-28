@@ -46,10 +46,10 @@ function UserActions({ onNavigate, onLogout }: UserActionsProps) {
         <DropdownItem icon={User} onClick={onNavigate}>
           Mi perfil
         </DropdownItem>
-        <DropdownItem icon={Tickets} onClick={onNavigate}>
+        <DropdownItem icon={Tickets} to="/tickets" onClick={onNavigate}>
           Mis entradas
         </DropdownItem>
-        <DropdownItem icon={Clock} onClick={onNavigate}>
+        <DropdownItem icon={Clock} to="/orders" onClick={onNavigate}>
           Historial
         </DropdownItem>
         <DropdownItem icon={Settings} onClick={onNavigate}>
