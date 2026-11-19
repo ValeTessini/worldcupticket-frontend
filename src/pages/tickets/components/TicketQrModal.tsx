@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
-import { LoaderCircle, TriangleAlert, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Download, LoaderCircle, TriangleAlert, X } from 'lucide-react';
+import { getTicketPdfBlob } from '@/features/sales/api/tickets';
 import { useTicketQr } from '@/features/sales/hooks/useTicketQr';
 import type { Ticket } from '@/features/sales/types';
 
@@ -10,6 +11,8 @@ type TicketQrModalProps = {
 
 export default function TicketQrModal({ ticket, onClose }: TicketQrModalProps) {
   const { blobUrl, loading, error } = useTicketQr(ticket.qrCodeUrl);
+  const [downloading, setDownloading] = useState(false);
+  const [pdfError, setPdfError] = useState('');
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -19,6 +22,27 @@ export default function TicketQrModal({ ticket, onClose }: TicketQrModalProps) {
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [onClose]);
+
+  async function handleDownloadPdf() {
+    try {
+      setDownloading(true);
+      setPdfError('');
+      const blob = await getTicketPdfBlob(ticket.ticketId);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ticket-${ticket.ticketId}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error(err);
+      setPdfError('No se pudo descargar el PDF');
+    } finally {
+      setDownloading(false);
+    }
+  }
 
   return (
     <div
@@ -61,6 +85,24 @@ export default function TicketQrModal({ ticket, onClose }: TicketQrModalProps) {
         <p className="mt-4 text-center text-xs text-muted-foreground">
           Mostrá este código en el ingreso al estadio.
         </p>
+
+        <button
+          type="button"
+          onClick={handleDownloadPdf}
+          disabled={downloading}
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 text-sm font-semibold hover:bg-secondary disabled:opacity-60"
+        >
+          {downloading ? (
+            <LoaderCircle className="size-4 animate-spin" />
+          ) : (
+            <Download className="size-4" />
+          )}
+          Descargar PDF
+        </button>
+
+        {pdfError ? (
+          <p className="mt-2 text-center text-xs text-destructive">{pdfError}</p>
+        ) : null}
       </div>
     </div>
   );
