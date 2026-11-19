@@ -10,6 +10,7 @@ import CartPage from '@/pages/cart';
 import OrdersPage from '@/pages/orders';
 import OrderDetailPage from '@/pages/order';
 import TicketsPage from '@/pages/tickets';
+import PaymentResultPage from '@/pages/payment';
 
 export default function AppRouter() {
   return (
@@ -18,6 +19,9 @@ export default function AppRouter() {
         <Route path="/" element={<Home />} />
         <Route path="/matches/:id" element={<MatchPage />} />
         <Route path="/cart" element={<CartPage />} />
+        <Route path="/payment/success" element={<PaymentResultPage result="success" />} />
+        <Route path="/payment/failure" element={<PaymentResultPage result="failure" />} />
+        <Route path="/payment/pending" element={<PaymentResultPage result="pending" />} />
         <Route element={<RequireAuth />}>
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:id" element={<OrderDetailPage />} />

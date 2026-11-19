@@ -10,4 +10,15 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'), // Mapea cada alias apuntando a su carpeta real
     },
   },
+  server: {
+    port: 3000,
+    strictPort: true,
+    allowedHosts: ['.trycloudflare.com'],
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
 });
