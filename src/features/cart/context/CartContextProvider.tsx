@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { CartContext } from './CartContext';
 import { loadCart, saveCart } from '../storage';
-import { MAX_QTY_PER_LINE } from '../constants';
+import { MAX_QTY_PER_LINE, MAX_TICKETS_PER_ORDER } from '../constants';
 
 import type { CartItem } from '../types';
 
@@ -11,6 +11,10 @@ type CartContextProps = {
 
 function isSameLine(item: CartItem, matchId: string, sectorId: string) {
   return item.matchId === matchId && item.sectorId === sectorId;
+}
+
+function totalQuantity(items: CartItem[]) {
+  return items.reduce((sum, item) => sum + item.quantity, 0);
 }
 
 export const CartContextProvider = ({ children }: CartContextProps) => {
@@ -26,9 +30,16 @@ export const CartContextProvider = ({ children }: CartContextProps) => {
 
   function addItem(matchId: string, sectorId: string, quantity: number) {
     const existing = items.find((item) => isSameLine(item, matchId, sectorId));
+    const total = totalQuantity(items);
 
     if (existing) {
-      const nextQuantity = Math.min(MAX_QTY_PER_LINE, existing.quantity + quantity);
+      const otherTotal = total - existing.quantity;
+      const maxForLine = Math.min(MAX_QTY_PER_LINE, MAX_TICKETS_PER_ORDER - otherTotal);
+      const nextQuantity = Math.min(maxForLine, existing.quantity + quantity);
+      if (nextQuantity <= 0) {
+        return;
+      }
+
       commit(
         items.map((item) =>
           isSameLine(item, matchId, sectorId) ? { ...item, quantity: nextQuantity } : item,
@@ -37,11 +48,23 @@ export const CartContextProvider = ({ children }: CartContextProps) => {
       return;
     }
 
-    commit([...items, { matchId, sectorId, quantity: Math.min(MAX_QTY_PER_LINE, quantity) }]);
+    const nextQuantity = Math.min(MAX_QTY_PER_LINE, quantity, MAX_TICKETS_PER_ORDER - total);
+    if (nextQuantity <= 0) {
+      return;
+    }
+
+    commit([...items, { matchId, sectorId, quantity: nextQuantity }]);
   }
 
   function updateQuantity(matchId: string, sectorId: string, quantity: number) {
-    const clamped = Math.max(1, Math.min(MAX_QTY_PER_LINE, quantity));
+    const existing = items.find((item) => isSameLine(item, matchId, sectorId));
+    if (!existing) {
+      return;
+    }
+
+    const otherTotal = totalQuantity(items) - existing.quantity;
+    const maxForLine = Math.min(MAX_QTY_PER_LINE, MAX_TICKETS_PER_ORDER - otherTotal);
+    const clamped = Math.max(1, Math.min(maxForLine, quantity));
     commit(
       items.map((item) =>
         isSameLine(item, matchId, sectorId) ? { ...item, quantity: clamped } : item,
@@ -57,7 +80,7 @@ export const CartContextProvider = ({ children }: CartContextProps) => {
     commit([]);
   }
 
-  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  const itemCount = totalQuantity(items);
 
   const cartContextValue = {
     items,
