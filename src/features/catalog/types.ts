@@ -55,6 +55,7 @@ export type MatchApi = {
   awayTeam: TeamApi;
   date: string;
   stage: 'GROUP_STAGE' | 'ROUND_OF_16' | 'QUARTER_FINALS' | 'SEMI_FINALS' | 'FINAL';
+  salesEnabled?: boolean;
 };
 
 export type Match = {
@@ -67,6 +68,7 @@ export type Match = {
   away: Team;
   stadium: Stadium;
   sectorsPrice: SectorPrice[];
+  salesEnabled?: boolean;
 };
 
 export type SectorPrice = {

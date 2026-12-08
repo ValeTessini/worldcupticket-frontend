@@ -27,6 +27,7 @@ export function toMatch(dto: MatchApi): Match {
     away: toTeam(dto.awayTeam),
     stadium: dto.stadium,
     sectorsPrice: dto.sectorsPrice,
+    salesEnabled: dto.salesEnabled ?? true,
   };
 }
 
