@@ -6,7 +6,8 @@ import DropdownItem from '@/shared/components/DropdownItem';
 import { useAuthContext } from '../context/useAuthContext';
 import Avatar from '@/shared/components/Avatar';
 
-import { CircleUserRound, Clock, LogOut, Settings, Tickets, User } from 'lucide-react';
+import { CircleUserRound, Clock, LogOut, Settings, Shield, Tickets, User } from 'lucide-react';
+import { isAdmin } from '../utils/role';
 
 type UserActionsProps = {
   onNavigate: () => void;
@@ -52,6 +53,11 @@ function UserActions({ onNavigate, onLogout }: UserActionsProps) {
         <DropdownItem icon={Clock} to="/orders" onClick={onNavigate}>
           Historial
         </DropdownItem>
+        {isAdmin() ? (
+          <DropdownItem icon={Shield} to="/admin" onClick={onNavigate}>
+            Panel admin
+          </DropdownItem>
+        ) : null}
         <DropdownItem icon={Settings} onClick={onNavigate}>
           Configuración
         </DropdownItem>

@@ -1,7 +1,9 @@
 import { Routes, Route } from 'react-router';
 import MainLayout from '@/layouts/MainLayout';
 import AuthLayout from '@/layouts/AuthLayout';
+import AdminLayout from '@/layouts/AdminLayout';
 import RequireAuth from '@/features/auth/components/RequireAuth';
+import RequireAdmin from '@/features/auth/components/RequireAdmin';
 import Home from '@/pages/home';
 import Login from '@/pages/login';
 import Register from '@/pages/register';
@@ -11,10 +13,20 @@ import OrdersPage from '@/pages/orders';
 import OrderDetailPage from '@/pages/order';
 import TicketsPage from '@/pages/tickets';
 import PaymentResultPage from '@/pages/payment';
+import AdminDashboard from '@/pages/admin/dashboard';
+import AdminMatches from '@/pages/admin/matches';
+import AdminStadiums from '@/pages/admin/stadiums';
 
 export default function AppRouter() {
   return (
     <Routes>
+      <Route element={<RequireAdmin />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="matches" element={<AdminMatches />} />
+          <Route path="stadiums" element={<AdminStadiums />} />
+        </Route>
+      </Route>
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/matches/:id" element={<MatchPage />} />

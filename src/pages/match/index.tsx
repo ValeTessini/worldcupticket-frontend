@@ -33,7 +33,17 @@ export default function MatchPage() {
   return (
     <>
       <MatchHero match={match} />
-      <SectorPicker match={match} />
+      {match.salesEnabled === false ? (
+        <div className="mx-auto max-w-3xl px-4 py-10">
+          <StateCard
+            icon={<TriangleAlert className="size-8 text-destructive" />}
+            title="Ventas pausadas"
+            description="La venta de entradas para este partido está temporalmente pausada."
+          />
+        </div>
+      ) : (
+        <SectorPicker match={match} />
+      )}
     </>
   );
 }
