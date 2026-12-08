@@ -1,14 +1,23 @@
 /** Las fases reales de un partido. */
-export type Stage = 'Fase de grupos' | 'Octavos' | 'Cuartos' | 'Semifinales' | 'Final';
+export type Stage =
+  | 'Fase de grupos'
+  | 'Dieciseisavos'
+  | 'Octavos'
+  | 'Cuartos'
+  | 'Semifinales'
+  | 'Tercer puesto'
+  | 'Final';
 
 /** Lo que puede valer el filtro: una fase o el centinela "sin filtrar". */
 export type StageFilter = Stage | 'Todas';
 
 export const STAGE_LABELS: Record<MatchApi['stage'], Stage> = {
   GROUP_STAGE: 'Fase de grupos',
+  ROUND_OF_32: 'Dieciseisavos',
   ROUND_OF_16: 'Octavos',
   QUARTER_FINALS: 'Cuartos',
   SEMI_FINALS: 'Semifinales',
+  THIRD_PLACE: 'Tercer puesto',
   FINAL: 'Final',
 };
 
@@ -54,7 +63,14 @@ export type MatchApi = {
   localTeam: TeamApi;
   awayTeam: TeamApi;
   date: string;
-  stage: 'GROUP_STAGE' | 'ROUND_OF_16' | 'QUARTER_FINALS' | 'SEMI_FINALS' | 'FINAL';
+  stage:
+    | 'GROUP_STAGE'
+    | 'ROUND_OF_32'
+    | 'ROUND_OF_16'
+    | 'QUARTER_FINALS'
+    | 'SEMI_FINALS'
+    | 'THIRD_PLACE'
+    | 'FINAL';
   salesEnabled?: boolean;
 };
 

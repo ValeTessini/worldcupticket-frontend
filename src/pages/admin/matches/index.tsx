@@ -43,9 +43,11 @@ import type { AdminMatch, AdminStadium, AdminTeam, MatchRequest } from '@/featur
 
 const STAGES: Array<{ value: AdminMatch['stage']; label: string }> = [
   { value: 'GROUP_STAGE', label: 'Fase de grupos' },
+  { value: 'ROUND_OF_32', label: 'Dieciseisavos' },
   { value: 'ROUND_OF_16', label: 'Octavos' },
   { value: 'QUARTER_FINALS', label: 'Cuartos' },
   { value: 'SEMI_FINALS', label: 'Semifinales' },
+  { value: 'THIRD_PLACE', label: 'Tercer puesto' },
   { value: 'FINAL', label: 'Final' },
 ];
 

@@ -7,9 +7,11 @@ import Listbox from '@/shared/components/Listbox';
 const STAGE_OPTIONS: StageFilter[] = [
   'Todas',
   'Fase de grupos',
+  'Dieciseisavos',
   'Octavos',
   'Cuartos',
   'Semifinales',
+  'Tercer puesto',
   'Final',
 ];
 

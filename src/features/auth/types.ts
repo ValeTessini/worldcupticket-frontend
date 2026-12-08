@@ -20,3 +20,9 @@ export type User = {
   lastName: string;
   email: string;
 };
+
+export type UpdateProfileRequest = {
+  name: string;
+  lastName: string;
+  email: string;
+};
