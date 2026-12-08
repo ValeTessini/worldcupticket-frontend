@@ -13,6 +13,7 @@ import OrdersPage from '@/pages/orders';
 import OrderDetailPage from '@/pages/order';
 import TicketsPage from '@/pages/tickets';
 import PaymentResultPage from '@/pages/payment';
+import ProfilePage from '@/pages/profile';
 import AdminDashboard from '@/pages/admin/dashboard';
 import AdminMatches from '@/pages/admin/matches';
 import AdminStadiums from '@/pages/admin/stadiums';
@@ -38,6 +39,7 @@ export default function AppRouter() {
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:id" element={<OrderDetailPage />} />
           <Route path="/tickets" element={<TicketsPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
         </Route>
       </Route>
       <Route element={<AuthLayout />}>

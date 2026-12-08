@@ -6,7 +6,7 @@ import DropdownItem from '@/shared/components/DropdownItem';
 import { useAuthContext } from '../context/useAuthContext';
 import Avatar from '@/shared/components/Avatar';
 
-import { CircleUserRound, Clock, LogOut, Settings, Shield, Tickets, User } from 'lucide-react';
+import { CircleUserRound, Clock, LogOut, Shield, Tickets, User } from 'lucide-react';
 import { isAdmin } from '../utils/role';
 
 type UserActionsProps = {
@@ -44,7 +44,7 @@ function UserActions({ onNavigate, onLogout }: UserActionsProps) {
   return (
     <>
       <div className="flex flex-col gap-3">
-        <DropdownItem icon={User} onClick={onNavigate}>
+        <DropdownItem icon={User} to="/profile" onClick={onNavigate}>
           Mi perfil
         </DropdownItem>
         <DropdownItem icon={Tickets} to="/tickets" onClick={onNavigate}>
@@ -58,9 +58,6 @@ function UserActions({ onNavigate, onLogout }: UserActionsProps) {
             Panel admin
           </DropdownItem>
         ) : null}
-        <DropdownItem icon={Settings} onClick={onNavigate}>
-          Configuración
-        </DropdownItem>
       </div>
 
       <hr className="my-0.5 border-border/50" />

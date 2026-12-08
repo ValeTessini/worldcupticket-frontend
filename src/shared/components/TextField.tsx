@@ -9,6 +9,7 @@ type TextFieldProps = {
   placeholder?: string;
   autoComplete?: string;
   required?: boolean;
+  defaultValue?: string;
 };
 
 export default function TextField({
@@ -19,6 +20,7 @@ export default function TextField({
   placeholder,
   autoComplete,
   required,
+  defaultValue,
 }: TextFieldProps) {
   const [visible, setVisible] = useState(false);
 
@@ -38,6 +40,7 @@ export default function TextField({
           placeholder={placeholder}
           autoComplete={autoComplete}
           required={required}
+          defaultValue={defaultValue}
           className={`w-full rounded-lg border border-input bg-background py-2.5 pl-10 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring [&::-ms-reveal]:hidden ${
             isPassword ? 'pr-10' : 'pr-3'
           }`}

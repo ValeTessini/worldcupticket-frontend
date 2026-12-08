@@ -61,6 +61,11 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
     setUser(null);
   }, []);
 
+  const refreshUser = useCallback(async () => {
+    const userData = await currentUser();
+    setUser(userData);
+  }, []);
+
   useEffect(() => {
     setUnauthorizedHandler(logout);
   }, [logout]);
@@ -74,6 +79,7 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
     logout,
     register,
     loading,
+    refreshUser,
   };
 
   return <AuthContext.Provider value={authContextValue}>{children}</AuthContext.Provider>;
