@@ -1,73 +1,52 @@
-# React + TypeScript + Vite
+# WorldCupTicket — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación React + Vite + TypeScript + Tailwind para compra de entradas del Mundial 2026. El panel de administración usa MUI; el sitio público usa Tailwind.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20+
+- Backend `worldcupticket` corriendo en el puerto 8080
 
-## React Compiler
+## Ejecutar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+La app queda en `http://localhost:3000`. Vite proxya `/api` hacia `http://localhost:8080`, por lo que `VITE_API_URL` puede quedar vacío en desarrollo.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+## Variables
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```env
+VITE_API_URL=
 ```
+
+Para apuntar a un backend remoto, usar la URL del Gateway.
+
+## Funcionalidades
+
+- Catálogo de partidos y estadios, filtros y mapa de sectores.
+- Carrito con máximo 6 entradas por orden.
+- Checkout con MercadoPago sandbox.
+- Páginas de resultado de pago.
+- Historial de compras y “Mis entradas”.
+- Un QR y PDF descargable por entrada individual.
+- Edición de perfil y logout.
+- Panel admin MUI en `/admin`:
+  - Dashboard de ventas.
+  - ABM de partidos, precios y pausa de ventas.
+  - Edición de sectores, capacidad y VIP.
+
+## Scripts
+
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run preview
+```
+
+## Acceso admin
+
+Iniciar sesión con el usuario definido por `ADMIN_EMAIL` / `ADMIN_PASSWORD` en el `.env` del backend. El link “Panel admin” aparece en el menú de cuenta.
