@@ -66,7 +66,7 @@ export default function TicketQrModal({ ticket, onClose }: TicketQrModalProps) {
           {ticket.localTeam} vs {ticket.awayTeam}
         </p>
         <p className="mt-1 text-sm text-muted-foreground">
-          {ticket.sectorName} · {ticket.quantity} {ticket.quantity === 1 ? 'entrada' : 'entradas'}
+          {ticket.sectorName} · Entrada {ticket.ticketNumber}
         </p>
 
         <div className="mt-5 flex aspect-square items-center justify-center rounded-lg bg-white p-4">

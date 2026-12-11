@@ -26,7 +26,7 @@ export async function getTicketQrBlob(qrCodeUrl: string): Promise<Blob> {
   return response.blob();
 }
 
-export async function getTicketPdfBlob(ticketId: number): Promise<Blob> {
+export async function getTicketPdfBlob(ticketId: string): Promise<Blob> {
   const token = getToken();
 
   const response = await fetch(`${env.apiUrl}/api/sales/tickets/${ticketId}/pdf`, {
