@@ -1,7 +1,7 @@
 import type { MatchApi } from '@/features/catalog/types';
 
 export type Ticket = {
-  ticketId: number;
+  ticketId: string;
   orderId: number;
   matchId: string;
   localTeam: string;
@@ -12,6 +12,7 @@ export type Ticket = {
   stage: MatchApi['stage'];
   sectorId: string;
   sectorName: string;
+  ticketNumber: number;
   quantity: number;
   qrCodeUrl: string;
 };

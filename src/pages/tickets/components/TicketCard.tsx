@@ -33,7 +33,7 @@ export default function TicketCard({ ticket, onShowQr }: TicketCardProps) {
 
         <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
           <Users className="size-3.5" />
-          {ticket.sectorName} · {ticket.quantity} {ticket.quantity === 1 ? 'entrada' : 'entradas'}
+          {ticket.sectorName} · Entrada {ticket.ticketNumber}
         </p>
       </div>
 
