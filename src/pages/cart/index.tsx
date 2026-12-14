@@ -18,12 +18,21 @@ export default function CartPage() {
   async function handleCheckout() {
     setCheckingOut(true);
     setCheckoutError('');
+    const paymentTab = window.open('about:blank', '_blank');
 
     try {
       const { payment } = await checkout(items);
       clearCart();
-      window.location.href = payment.initPoint;
+      if (paymentTab) {
+        paymentTab.location.href = payment.initPoint;
+        setCheckingOut(false);
+      } else {
+        window.location.href = payment.initPoint;
+      }
     } catch (err) {
+      if (paymentTab) {
+        paymentTab.close();
+      }
       console.error(err);
       // El backend no distingue qué ítem fue rechazado (ej. stock
       // insuficiente) — como mucho podemos mostrar un error genérico.
