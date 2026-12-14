@@ -25,6 +25,15 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
   const orderId = params.get('external_reference');
   const [order, setOrder] = useState<Order | null>(null);
   const [error, setError] = useState('');
+  const isTunnelReturn = window.location.hostname.endsWith('.trycloudflare.com');
+
+  useEffect(() => {
+    if (isTunnelReturn) {
+      window.location.replace(
+        `http://localhost:3000${window.location.pathname}${window.location.search}${window.location.hash}`,
+      );
+    }
+  }, [isTunnelReturn]);
 
   useEffect(() => {
     if (!orderId) {
@@ -66,6 +75,10 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
 
   const copy = COPY[result];
   const status = order?.status ?? result.toUpperCase();
+
+  if (isTunnelReturn) {
+    return null;
+  }
 
   return (
     <section className="mx-auto max-w-xl px-4 py-16 sm:px-6">
