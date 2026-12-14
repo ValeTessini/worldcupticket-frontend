@@ -28,7 +28,32 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
   const isTunnelReturn = window.location.hostname.endsWith('.trycloudflare.com');
 
   useEffect(() => {
-    if (isTunnelReturn) {
+    const opener = window.opener;
+    const isPaymentPath = ['/payment/success', '/payment/failure', '/payment/pending'].includes(
+      window.location.pathname,
+    );
+
+    if (opener && !opener.closed) {
+      opener.postMessage(
+        {
+          type: 'payment-return',
+          path: window.location.pathname,
+          search: window.location.search,
+        },
+        '*',
+      );
+      window.close();
+      window.setTimeout(() => {
+        if (!window.closed) {
+          window.location.replace(
+            `http://localhost:3000${window.location.pathname}${window.location.search}${window.location.hash}`,
+          );
+        }
+      }, 400);
+      return;
+    }
+
+    if (isTunnelReturn && isPaymentPath) {
       window.location.replace(
         `http://localhost:3000${window.location.pathname}${window.location.search}${window.location.hash}`,
       );
