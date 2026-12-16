@@ -27,7 +27,8 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
   const [error, setError] = useState('');
   const isTunnelReturn =
     window.location.hostname.endsWith('.trycloudflare.com') ||
-    window.location.hostname.endsWith('.lhr.life');
+    window.location.hostname.endsWith('.lhr.life') ||
+    window.location.hostname.endsWith('.ts.net');
 
   useEffect(() => {
     const opener = window.opener;
