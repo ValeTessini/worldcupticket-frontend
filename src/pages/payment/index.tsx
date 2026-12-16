@@ -25,7 +25,9 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
   const orderId = params.get('external_reference');
   const [order, setOrder] = useState<Order | null>(null);
   const [error, setError] = useState('');
-  const isTunnelReturn = window.location.hostname.endsWith('.trycloudflare.com');
+  const isTunnelReturn =
+    window.location.hostname.endsWith('.trycloudflare.com') ||
+    window.location.hostname.endsWith('.lhr.life');
 
   useEffect(() => {
     const opener = window.opener;

@@ -13,7 +13,7 @@ export default defineConfig({
   server: {
     port: 3000,
     strictPort: true,
-    allowedHosts: ['.trycloudflare.com'],
+    allowedHosts: ['.trycloudflare.com', '.lhr.life'],
     proxy: {
       '/api': {
         target: 'http://localhost:8080',

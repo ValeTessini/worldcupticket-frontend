@@ -11,7 +11,8 @@ export default function App() {
     function handlePaymentReturn(event: MessageEvent) {
       if (event.origin !== window.location.origin) {
         try {
-          if (!new URL(event.origin).hostname.endsWith('.trycloudflare.com')) {
+          const hostname = new URL(event.origin).hostname;
+          if (!hostname.endsWith('.trycloudflare.com') && !hostname.endsWith('.lhr.life')) {
             return;
           }
         } catch {
