@@ -12,7 +12,8 @@ export default function App() {
       if (event.origin !== window.location.origin) {
         try {
           const hostname = new URL(event.origin).hostname;
-          if (!hostname.endsWith('.trycloudflare.com') && !hostname.endsWith('.lhr.life')) {
+          if (!hostname.endsWith('.trycloudflare.com') && !hostname.endsWith('.lhr.life')
+            && !hostname.endsWith('.ts.net')) {
             return;
           }
         } catch {
