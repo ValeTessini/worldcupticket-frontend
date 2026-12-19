@@ -426,7 +426,7 @@ export default function AdminMatches() {
 
               <Box>
                 <Typography variant="subtitle2" sx={{ mb: 1 }}>
-                  Precios por sector
+                  Precios por sector (US$)
                 </Typography>
                 <Box
                   sx={{

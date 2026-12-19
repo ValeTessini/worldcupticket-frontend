@@ -1,10 +1,17 @@
 import { apiFetch } from '@/shared/api/client';
 import { env } from '@/config/env';
 import { getToken } from '@/shared/api/token';
-import type { Ticket } from '../types';
+import type { Ticket, TicketValidation } from '../types';
 
 export function getTickets() {
   return apiFetch<Ticket[]>('/api/sales/tickets', {
+    method: 'GET',
+  });
+}
+
+export function validateTicket(ticketId: string, signature: string | null) {
+  const query = signature ? `?sig=${encodeURIComponent(signature)}` : '';
+  return apiFetch<TicketValidation>(`/api/sales/tickets/${encodeURIComponent(ticketId)}/validate${query}`, {
     method: 'GET',
   });
 }

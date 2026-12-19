@@ -20,7 +20,7 @@ import type { AdminMatch, SalesReport } from '@/features/admin/types';
 
 const money = new Intl.NumberFormat('es-AR', {
   style: 'currency',
-  currency: 'ARS',
+  currency: 'USD',
   maximumFractionDigits: 0,
 });
 
@@ -116,7 +116,7 @@ export default function AdminDashboard() {
         <Card>
           <CardContent>
             <Typography variant="body2" color="text.secondary">
-              Ingresos
+              Ingresos (USD)
             </Typography>
             <Typography variant="h4" sx={{ fontWeight: 700 }}>
               {money.format(report?.totalRevenue ?? 0)}
@@ -136,7 +136,7 @@ export default function AdminDashboard() {
                 <TableCell>Partido</TableCell>
                 <TableCell>Sector</TableCell>
                 <TableCell align="right">Entradas</TableCell>
-                <TableCell align="right">Ingresos</TableCell>
+                <TableCell align="right">Ingresos (USD)</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>

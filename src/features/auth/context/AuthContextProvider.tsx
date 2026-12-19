@@ -5,6 +5,7 @@ import { login as loginRequest } from '@/features/auth/api/login';
 import { register as registerRequest } from '@/features/auth/api/register';
 import { currentUser } from '@/features/auth/api/user';
 import { setUnauthorizedHandler } from '@/shared/api/onUnauthorized';
+import { clearCartStorage } from '@/features/cart/storage';
 
 import type { LoginRequest, RegisterRequest, User } from '@/features/auth/types';
 
@@ -45,18 +46,21 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
   // Acciones de autenticación.
   const login = async (credentials: LoginRequest) => {
     const response = await loginRequest(credentials);
+    clearCartStorage();
     setToken(response.token);
     setTokenState(response.token);
   };
 
   const register = async (data: RegisterRequest) => {
     const response = await registerRequest(data);
+    clearCartStorage();
     setToken(response.token);
     setTokenState(response.token);
   };
 
   const logout = useCallback(() => {
     removeToken();
+    clearCartStorage();
     setTokenState(null);
     setUser(null);
   }, []);

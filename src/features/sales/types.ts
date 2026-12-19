@@ -17,6 +17,12 @@ export type Ticket = {
   qrCodeUrl: string;
 };
 
+export type TicketValidation = {
+  valid: boolean;
+  message: string;
+  ticket: Ticket | null;
+};
+
 export type OrderItem = {
   matchId: string;
   sectorId: string;

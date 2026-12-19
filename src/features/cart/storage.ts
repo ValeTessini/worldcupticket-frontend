@@ -1,6 +1,7 @@
 import type { CartItem } from './types';
 
 const CART_KEY = 'wct_cart';
+export const CART_CLEAR_EVENT = 'wct:cart-clear';
 
 export function loadCart(): CartItem[] {
   try {
@@ -21,4 +22,9 @@ export function saveCart(items: CartItem[]) {
   } catch (error) {
     console.error('No se pudo guardar el carrito', error);
   }
+}
+
+export function clearCartStorage() {
+  localStorage.removeItem(CART_KEY);
+  window.dispatchEvent(new Event(CART_CLEAR_EVENT));
 }

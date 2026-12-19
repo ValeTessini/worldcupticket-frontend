@@ -28,7 +28,11 @@ export default function ProfilePage() {
       setSuccess('Perfil actualizado correctamente.');
     } catch (err) {
       console.error(err);
-      setError('No pudimos actualizar el perfil. Revisá los datos e intentá nuevamente.');
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'No pudimos actualizar el perfil. Revisá los datos e intentá nuevamente.',
+      );
     } finally {
       setLoading(false);
     }

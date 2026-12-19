@@ -13,7 +13,7 @@ export function useOrders() {
         setOrders(await getOrders());
       } catch (err) {
         console.error(err);
-        setError('No se pudo obtener tu historial de compras');
+        setError(err instanceof Error ? err.message : 'No se pudo obtener tu historial de compras');
       } finally {
         setLoading(false);
       }
