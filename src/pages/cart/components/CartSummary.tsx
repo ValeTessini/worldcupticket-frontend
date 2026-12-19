@@ -28,6 +28,10 @@ export default function CartSummary({
         <span className="font-display text-2xl text-accent">US$ {total}</span>
       </div>
 
+      <p className="mt-2 text-xs text-muted-foreground">
+        Precios en dólares. MercadoPago procesa el cobro en pesos argentinos (ARS).
+      </p>
+
       {checkoutError && (
         <p className="mt-4 flex items-start gap-2 text-sm text-destructive">
           <TriangleAlert className="mt-0.5 size-4 shrink-0" />

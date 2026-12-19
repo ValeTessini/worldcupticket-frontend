@@ -14,6 +14,7 @@ import OrderDetailPage from '@/pages/order';
 import TicketsPage from '@/pages/tickets';
 import PaymentResultPage from '@/pages/payment';
 import ProfilePage from '@/pages/profile';
+import ValidateTicketPage from '@/pages/validate-ticket';
 import AdminDashboard from '@/pages/admin/dashboard';
 import AdminMatches from '@/pages/admin/matches';
 import AdminStadiums from '@/pages/admin/stadiums';
@@ -35,6 +36,7 @@ export default function AppRouter() {
         <Route path="/payment/success" element={<PaymentResultPage result="success" />} />
         <Route path="/payment/failure" element={<PaymentResultPage result="failure" />} />
         <Route path="/payment/pending" element={<PaymentResultPage result="pending" />} />
+        <Route path="/validate/ticket/:ticketId" element={<ValidateTicketPage />} />
         <Route element={<RequireAuth />}>
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/orders/:id" element={<OrderDetailPage />} />

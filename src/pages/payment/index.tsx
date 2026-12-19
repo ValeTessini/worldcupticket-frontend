@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { getOrder } from '@/features/sales/api/orders';
+import StateCard from '@/shared/components/StateCard';
 import type { Order } from '@/features/sales/types';
 
 type PaymentResult = 'success' | 'failure' | 'pending';
@@ -23,6 +24,7 @@ const COPY: Record<PaymentResult, { title: string; description: string }> = {
 export default function PaymentResultPage({ result }: { result: PaymentResult }) {
   const [params] = useSearchParams();
   const orderId = params.get('external_reference');
+  const paymentId = params.get('payment_id') ?? params.get('collection_id');
   const [order, setOrder] = useState<Order | null>(null);
   const [error, setError] = useState('');
   const isTunnelReturn =
@@ -64,7 +66,7 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
   }, [isTunnelReturn]);
 
   useEffect(() => {
-    if (!orderId) {
+    if (!orderId || !paymentId) {
       return;
     }
 
@@ -99,13 +101,40 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
       cancelled = true;
       clearInterval(timer);
     };
-  }, [orderId]);
+  }, [orderId, paymentId]);
 
-  const copy = COPY[result];
-  const status = order?.status ?? result.toUpperCase();
+  const copy = !order && error
+    ? { title: 'No pudimos verificar el pago', description: error }
+    : COPY[result];
+  const status = order?.status ?? (orderId ? 'SIN DATOS' : '—');
 
   if (isTunnelReturn) {
     return null;
+  }
+
+  if (!orderId || !paymentId) {
+    return (
+      <section className="mx-auto max-w-xl px-4 py-16 sm:px-6">
+        <StateCard
+          title="No hay un pago asociado"
+          description="Esta URL no corresponde a un retorno de MercadoPago. Si ya pagaste, revisá tu historial o tus entradas."
+        />
+        <div className="mt-6 flex justify-center gap-3">
+          <Link
+            to="/orders"
+            className="rounded-lg border border-border px-5 py-3 text-sm font-semibold"
+          >
+            Ver historial
+          </Link>
+          <Link
+            to="/tickets"
+            className="rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+          >
+            Ver mis entradas
+          </Link>
+        </div>
+      </section>
+    );
   }
 
   return (

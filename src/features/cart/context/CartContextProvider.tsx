@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { CartContext } from './CartContext';
-import { loadCart, saveCart } from '../storage';
+import { loadCart, saveCart, CART_CLEAR_EVENT } from '../storage';
 import { MAX_QTY_PER_LINE, MAX_TICKETS_PER_ORDER } from '../constants';
 
 import type { CartItem } from '../types';
@@ -19,6 +19,15 @@ function totalQuantity(items: CartItem[]) {
 
 export const CartContextProvider = ({ children }: CartContextProps) => {
   const [items, setItems] = useState<CartItem[]>(loadCart());
+
+  useEffect(() => {
+    function handleClear() {
+      setItems([]);
+    }
+
+    window.addEventListener(CART_CLEAR_EVENT, handleClear);
+    return () => window.removeEventListener(CART_CLEAR_EVENT, handleClear);
+  }, []);
 
   // Cada acción persiste de forma síncrona junto con el setState: el checkout
   // navega fuera de la app justo después de clearCart(), y un useEffect

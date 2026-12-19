@@ -1,14 +1,16 @@
 import heroStadium from '@/assets/hero-stadium.webp';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
-
-const stats = [
-  { value: '104', label: 'Partidos' },
-  { value: '16', label: 'Sedes' },
-  { value: '48', label: 'Selecciones' },
-];
+import { useMatches } from '@/features/catalog/hooks/useMatches';
 
 export default function Hero() {
+  const { matches, loading } = useMatches();
+  const stats = [
+    { value: loading ? '—' : String(matches.length), label: 'Partidos' },
+    { value: '16', label: 'Sedes' },
+    { value: '48', label: 'Selecciones' },
+  ];
+
   return (
     <section className="relative overflow-hidden border-b border-border">
       <div

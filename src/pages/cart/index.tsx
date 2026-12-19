@@ -37,7 +37,11 @@ export default function CartPage() {
       // El backend no distingue qué ítem fue rechazado (ej. stock
       // insuficiente) — como mucho podemos mostrar un error genérico.
       // Las líneas del carrito se conservan intactas ante un error.
-      setCheckoutError('No pudimos completar la compra. Intentá nuevamente en unos segundos.');
+      setCheckoutError(
+        err instanceof Error
+          ? err.message
+          : 'No pudimos completar la compra. Intentá nuevamente en unos segundos.',
+      );
       setCheckingOut(false);
     }
   }

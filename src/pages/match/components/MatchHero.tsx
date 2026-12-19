@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import stadium from '@/assets/stadium-1.webp';
 import TeamBadge from '@/features/catalog/components/TeamBadge';
 import { formatMatchDay, formatMatchTime } from '@/features/catalog/utils';
@@ -12,6 +12,8 @@ type MatchHeroProps = {
 };
 
 export default function MatchHero({ match }: MatchHeroProps) {
+  const navigate = useNavigate();
+  const location = useLocation();
   // Stadium no trae la capacidad total: se suma la de cada sector.
   const capacity = match.stadium.sectors.reduce((total, sector) => total + sector.capacity, 0);
 
@@ -25,6 +27,12 @@ export default function MatchHero({ match }: MatchHeroProps) {
       <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6">
         <Link
           to="/"
+          onClick={(event) => {
+            if (location.key !== 'default') {
+              event.preventDefault();
+              navigate(-1);
+            }
+          }}
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
