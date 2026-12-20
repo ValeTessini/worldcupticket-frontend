@@ -16,8 +16,6 @@ export default function MatchHero({ match }: MatchHeroProps) {
   const location = useLocation();
   // Stadium no trae la capacidad total: se suma la de cada sector.
   const capacity = match.stadium.sectors.reduce((total, sector) => total + sector.capacity, 0);
-  const hasScore = match.homeScore != null && match.awayScore != null;
-  const hasPenalties = match.homePenaltyScore != null && match.awayPenaltyScore != null;
 
   return (
     <section className="relative overflow-hidden border-b border-border/60">
@@ -41,16 +39,11 @@ export default function MatchHero({ match }: MatchHeroProps) {
           Volver a partidos
         </Link>
 
-        <div className="mt-6 flex flex-wrap items-center gap-2">
+        <div className="mt-6">
           <span className="rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary">
             {match.stage}
             {match.group && ` · ${match.group}`}
           </span>
-          {hasScore ? (
-            <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
-              Finalizado
-            </span>
-          ) : null}
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-6 sm:gap-10">
@@ -61,20 +54,7 @@ export default function MatchHero({ match }: MatchHeroProps) {
             </span>
           </div>
 
-          <div className="flex flex-col items-center">
-            <span
-              className={`font-display text-3xl sm:text-4xl ${
-                hasScore ? 'text-foreground' : 'text-muted-foreground'
-              }`}
-            >
-              {hasScore ? `${match.homeScore} - ${match.awayScore}` : 'VS'}
-            </span>
-            {hasPenalties ? (
-              <span className="mt-1 whitespace-nowrap text-xs text-muted-foreground">
-                Penales {match.homePenaltyScore} - {match.awayPenaltyScore}
-              </span>
-            ) : null}
-          </div>
+          <span className="font-display text-2xl text-muted-foreground">VS</span>
 
           <div className="flex items-center gap-3">
             <TeamBadge team={match.away} size="lg" />
