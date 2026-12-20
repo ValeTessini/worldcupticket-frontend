@@ -73,10 +73,6 @@ export type MatchApi = {
     | 'FINAL';
   salesEnabled?: boolean;
   matchNumber?: number | null;
-  localScore?: number | null;
-  awayScore?: number | null;
-  localPenaltyScore?: number | null;
-  awayPenaltyScore?: number | null;
 };
 
 export type Match = {
@@ -91,10 +87,6 @@ export type Match = {
   sectorsPrice: SectorPrice[];
   salesEnabled?: boolean;
   matchNumber?: number;
-  homeScore?: number | null;
-  awayScore?: number | null;
-  homePenaltyScore?: number | null;
-  awayPenaltyScore?: number | null;
 };
 
 export type SectorPrice = {

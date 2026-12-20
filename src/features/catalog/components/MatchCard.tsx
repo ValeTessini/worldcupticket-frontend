@@ -18,9 +18,6 @@ function TeamColumn({ team }: { team: Team }) {
 }
 
 export default function MatchCard({ match }: MatchCardProps) {
-  const hasScore = match.homeScore != null && match.awayScore != null;
-  const hasPenalties = match.homePenaltyScore != null && match.awayPenaltyScore != null;
-
   return (
     <Link
       to={`/matches/${match.id}`}
@@ -40,20 +37,9 @@ export default function MatchCard({ match }: MatchCardProps) {
       <div className="flex items-center justify-center gap-5 px-5 py-7 pt-8 pb-6">
         <TeamColumn team={match.home} />
 
-        <div className="flex h-12 flex-col items-center justify-center self-start">
-          <span
-            className={`font-display text-2xl ${
-              hasScore ? 'text-foreground' : 'text-muted-foreground'
-            }`}
-          >
-            {hasScore ? `${match.homeScore} - ${match.awayScore}` : 'VS'}
-          </span>
-          {hasPenalties ? (
-            <span className="mt-0.5 whitespace-nowrap text-[10px] text-muted-foreground">
-              Pen. {match.homePenaltyScore} - {match.awayPenaltyScore}
-            </span>
-          ) : null}
-        </div>
+        <span className="flex h-12 items-center self-start font-display text-2xl text-muted-foreground">
+          VS
+        </span>
 
         <TeamColumn team={match.away} />
       </div>
