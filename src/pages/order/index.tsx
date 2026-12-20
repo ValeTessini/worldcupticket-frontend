@@ -36,6 +36,7 @@ export default function OrderDetailPage() {
         <h1 className="font-display text-2xl tracking-wide sm:text-3xl">Orden #{order.id}</h1>
         <span className="rounded-full bg-secondary px-3 py-1 text-sm font-semibold">
           {order.status}
+          {order.refunded ? ' · Reembolsado' : order.refundPending ? ' · Reembolso pendiente' : ''}
         </span>
       </div>
 

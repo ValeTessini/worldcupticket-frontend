@@ -21,6 +21,65 @@ const COPY: Record<PaymentResult, { title: string; description: string }> = {
   },
 };
 
+function resolveCopy(result: PaymentResult, order: Order | null, error: string) {
+  if (!order && error) {
+    return { title: 'No pudimos verificar el pago', description: error };
+  }
+  if (order?.refunded) {
+    return {
+      title: 'Pago revertido',
+      description:
+        'El pago se acreditó, pero la compra no pudo confirmarse porque cambió el precio, se pausaron las ventas o ya no había stock. MercadoPago reintegró el importe automáticamente y no se emitieron entradas.',
+    };
+  }
+  if (order?.refundPending) {
+    return {
+      title: 'Pago aprobado, reembolso pendiente',
+      description:
+        'El pago se acreditó, pero la compra no pudo confirmarse porque cambió el precio, se pausaron las ventas o ya no había stock. MercadoPago todavía no confirmó el reintegro; no se emitieron entradas.',
+    };
+  }
+  if (order?.status === 'COMPLETED') {
+    return {
+      title: 'Pago aprobado',
+      description: 'Tu compra está confirmada. Ya podés ver tus entradas.',
+    };
+  }
+  if (order?.status === 'CANCELLED') {
+    if (result === 'failure') {
+      return COPY.failure;
+    }
+    return {
+      title: 'Compra cancelada',
+      description:
+        'La orden fue cancelada y no quedó confirmada. Revisá el estado del pago en tu historial o con MercadoPago.',
+    };
+  }
+  return COPY[result];
+}
+
+function resolvePaymentState(result: PaymentResult, order: Order | null) {
+  if (!order) {
+    return '—';
+  }
+  if (order.refunded) {
+    return 'Pago revertido (reembolsado)';
+  }
+  if (order.refundPending) {
+    return 'Pago acreditado · reembolso pendiente';
+  }
+  if (order.status === 'COMPLETED') {
+    return 'Pago acreditado';
+  }
+  if (order.status === 'CANCELLED') {
+    return result === 'failure' ? 'Pago rechazado' : 'Sin pago acreditado';
+  }
+  if (result === 'pending') {
+    return 'Pago pendiente de acreditación';
+  }
+  return 'Pago en proceso de confirmación';
+}
+
 export default function PaymentResultPage({ result }: { result: PaymentResult }) {
   const [params] = useSearchParams();
   const orderId = params.get('external_reference');
@@ -90,7 +149,7 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
     load();
     const timer = setInterval(() => {
       attempts += 1;
-      if (attempts > 10) {
+      if (attempts > 20) {
         clearInterval(timer);
         return;
       }
@@ -103,17 +162,9 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
     };
   }, [orderId, paymentId]);
 
-  const copy =
-    result === 'success' && order?.refunded
-      ? {
-          title: 'Pago reembolsado',
-          description:
-            'El pago se acreditó, pero la compra no pudo confirmarse porque cambió el precio, se pausaron las ventas o ya no había stock. MercadoPago reintegró el importe automáticamente.',
-        }
-      : !order && error
-        ? { title: 'No pudimos verificar el pago', description: error }
-        : COPY[result];
+  const copy = resolveCopy(result, order, error);
   const status = order?.status ?? (orderId ? 'SIN DATOS' : '—');
+  const paymentState = resolvePaymentState(result, order);
 
   if (isTunnelReturn) {
     return null;
@@ -153,13 +204,19 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
         <h1 className="mt-2 font-display text-3xl tracking-wide">{copy.title}</h1>
         <p className="mt-3 text-muted-foreground">{copy.description}</p>
 
-        <div className="mt-6 rounded-xl bg-secondary px-4 py-3 text-sm">
-          <span className="text-muted-foreground">Estado de la orden: </span>
-          <strong>{status}</strong>
-          {order?.refunded ? (
-            <span className="text-muted-foreground"> · Pago reembolsado</span>
-          ) : null}
-          {orderId ? <span className="text-muted-foreground"> · Orden #{orderId}</span> : null}
+        <div className="mt-6 space-y-1 rounded-xl bg-secondary px-4 py-3 text-sm">
+          <p>
+            <span className="text-muted-foreground">Estado del pago: </span>
+            <strong>{paymentState}</strong>
+          </p>
+          <p>
+            <span className="text-muted-foreground">Estado de la orden: </span>
+            <strong>{status}</strong>
+            {order?.paymentId ? (
+              <span className="text-muted-foreground"> · Pago #{order.paymentId}</span>
+            ) : null}
+            {orderId ? <span className="text-muted-foreground"> · Orden #{orderId}</span> : null}
+          </p>
         </div>
 
         {error ? <p className="mt-4 text-sm text-destructive">{error}</p> : null}

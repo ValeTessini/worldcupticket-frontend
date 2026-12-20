@@ -41,6 +41,8 @@ export type Order = {
   status: OrderStatus;
   totalAmount: number;
   refunded?: boolean;
+  refundPending?: boolean;
+  paymentId?: number | null;
   expiresAt?: string;
 };
 
