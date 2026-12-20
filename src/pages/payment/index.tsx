@@ -103,9 +103,16 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
     };
   }, [orderId, paymentId]);
 
-  const copy = !order && error
-    ? { title: 'No pudimos verificar el pago', description: error }
-    : COPY[result];
+  const copy =
+    result === 'success' && order?.refunded
+      ? {
+          title: 'Pago reembolsado',
+          description:
+            'El pago se acreditó, pero la compra no pudo confirmarse porque cambió el precio, se pausaron las ventas o ya no había stock. MercadoPago reintegró el importe automáticamente.',
+        }
+      : !order && error
+        ? { title: 'No pudimos verificar el pago', description: error }
+        : COPY[result];
   const status = order?.status ?? (orderId ? 'SIN DATOS' : '—');
 
   if (isTunnelReturn) {
@@ -149,6 +156,9 @@ export default function PaymentResultPage({ result }: { result: PaymentResult })
         <div className="mt-6 rounded-xl bg-secondary px-4 py-3 text-sm">
           <span className="text-muted-foreground">Estado de la orden: </span>
           <strong>{status}</strong>
+          {order?.refunded ? (
+            <span className="text-muted-foreground"> · Pago reembolsado</span>
+          ) : null}
           {orderId ? <span className="text-muted-foreground"> · Orden #{orderId}</span> : null}
         </div>
 
