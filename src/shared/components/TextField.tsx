@@ -10,6 +10,7 @@ type TextFieldProps = {
   autoComplete?: string;
   required?: boolean;
   defaultValue?: string;
+  disabled?: boolean;
 };
 
 export default function TextField({
@@ -21,6 +22,7 @@ export default function TextField({
   autoComplete,
   required,
   defaultValue,
+  disabled = false,
 }: TextFieldProps) {
   const [visible, setVisible] = useState(false);
 
@@ -41,7 +43,8 @@ export default function TextField({
           autoComplete={autoComplete}
           required={required}
           defaultValue={defaultValue}
-          className={`w-full rounded-lg border border-input bg-background py-2.5 pl-10 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring [&::-ms-reveal]:hidden ${
+          disabled={disabled}
+          className={`w-full rounded-lg border border-input bg-background py-2.5 pl-10 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring disabled:cursor-not-allowed disabled:opacity-60 [&::-ms-reveal]:hidden ${
             isPassword ? 'pr-10' : 'pr-3'
           }`}
         />
@@ -49,8 +52,9 @@ export default function TextField({
         {isPassword && (
           <button
             type="button"
+            disabled={disabled}
             onClick={() => setVisible(!visible)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
+            className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60"
           >
             {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
           </button>

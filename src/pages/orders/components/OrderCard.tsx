@@ -26,6 +26,7 @@ export default function OrderCard({ order }: OrderCardProps) {
           <span className="font-display text-lg">Orden #{order.id}</span>
           <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusClass}`}>
             {order.status}
+            {order.refunded ? ' · Reembolsado' : order.refundPending ? ' · Reembolso pendiente' : ''}
           </span>
         </div>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
