@@ -40,6 +40,8 @@ export type Order = {
   items: OrderItem[];
   status: OrderStatus;
   totalAmount: number;
+  refunded?: boolean;
+  expiresAt?: string;
 };
 
 export type PaymentInfo = {

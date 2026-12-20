@@ -28,6 +28,11 @@ export function toMatch(dto: MatchApi): Match {
     stadium: dto.stadium,
     sectorsPrice: dto.sectorsPrice,
     salesEnabled: dto.salesEnabled ?? true,
+    matchNumber: dto.matchNumber ?? undefined,
+    homeScore: dto.localScore ?? null,
+    awayScore: dto.awayScore ?? null,
+    homePenaltyScore: dto.localPenaltyScore ?? null,
+    awayPenaltyScore: dto.awayPenaltyScore ?? null,
   };
 }
 
