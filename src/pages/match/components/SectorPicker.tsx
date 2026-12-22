@@ -26,18 +26,15 @@ export default function SectorPicker({ match }: SectorPickerProps) {
   const layout = getStadiumLayout(match.stadium.layout);
 
   const selectedSector = sectors.find((sector) => sector.id === selectedId);
-  // El tope real es el menor entre la regla de negocio y lo que queda del sector.
   const maxQuantity = Math.min(MAX_QTY, selectedSector?.available ?? MAX_QTY);
   const total = quantity * (selectedSector?.price ?? 0);
 
   function colorFor(zoneId: string) {
     if (zoneId === selectedId) return 'var(--color-primary)';
-
     const sector = sectors.find((s) => s.id === zoneId);
     return sector ? SECTOR_TYPE_COLOR[sector.type] : 'var(--color-muted)';
   }
 
-  // Cambiar de sector resetea la cantidad: la anterior puede superar el stock del nuevo.
   function selectSector(sectorId: string) {
     setSelectedId(sectorId);
     setQuantity(1);
@@ -63,7 +60,6 @@ export default function SectorPicker({ match }: SectorPickerProps) {
             Tocá una zona del estadio para seleccionar la categoría.
           </p>
         </div>
-        {/* Espaciador: alinea el mapa y la lista en la misma fila de la grilla. */}
         <div aria-hidden="true" className="hidden lg:block" />
 
         <div className="mb-4 self-start rounded-lg border border-border bg-card p-4">

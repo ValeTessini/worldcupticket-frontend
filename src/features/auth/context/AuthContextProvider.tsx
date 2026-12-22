@@ -45,12 +45,14 @@ export const AuthContextProvider = ({ children }: AuthContextProps) => {
   // Acciones de autenticación.
   const login = async (credentials: LoginRequest) => {
     const response = await loginRequest(credentials);
+    setLoading(true);
     setToken(response.token);
     setTokenState(response.token);
   };
 
   const register = async (data: RegisterRequest) => {
     const response = await registerRequest(data);
+    setLoading(true);
     setToken(response.token);
     setTokenState(response.token);
   };
